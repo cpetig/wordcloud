@@ -4,3 +4,4 @@ data class ActiveWord(
     val text:String,
     val color:Int,
 )
+
