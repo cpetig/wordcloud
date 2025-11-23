@@ -21,7 +21,7 @@ import com.example.wordcloud2.ui.theme.WordCloud2Theme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        //enableEdgeToEdge()
         val list = listOf<ActiveWord>(
             ActiveWord("Abenteuer", 0x00ff00 ),
             ActiveWord("Begeisterung", 0xff00ff ),
