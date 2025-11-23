@@ -28,6 +28,13 @@ data class Word (
     val color: UInt = 0xff000000u,
 ){}
 
+private fun drawOpenRect(canvas: Canvas, x: Float, y: Float, x2: Float, y2: Float, paint: Paint) {
+    canvas.drawLine(x, y, x2, y, paint)
+    canvas.drawLine(x2, y, x2, y2, paint)
+    canvas.drawLine(x2, y2, x, y2, paint)
+    canvas.drawLine(x, y2, x, y, paint)
+}
+
 class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val words = ArrayList<Word>()
     private val baseFont = 20f
@@ -113,12 +120,14 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             paint.color = word.color.toInt()
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
             if (word.rotate) {
+                drawOpenRect(canvas,word.x - word.height/2, word.y- word.width/2, word.x + word.height/2, word.y + word.width/2, paint)
                 canvas.withTranslation(word.x, word.y) {
                     rotate(270f)
-                    drawText(word.word, -word.width / 2f, -word.height / 2f - word.midY, paint)
+                    drawText(word.word, -word.width / 2f, - word.midY.toFloat(), paint)
                 }
             } else {
-                canvas.drawText(word.word, word.x - word.width/2, word.y - word.height/2 - word.midY, paint)
+                drawOpenRect(canvas,word.x - word.width/2, word.y- word.height/2, word.x + word.width/2, word.y + word.height/2, paint)
+                canvas.drawText(word.word, word.x - word.width/2, word.y - word.midY, paint)
             }
         }
     }
