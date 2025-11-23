@@ -26,7 +26,8 @@ class MainActivity : ComponentActivity() {
                     //    name = "Android",
                     //    modifier = Modifier.padding(innerPadding)
                     //)
-                    ActiveWordCard(ActiveWord("Hello", 0xff00ff ))
+                    ActiveWordCard(ActiveWord("Hello", 0xff00ff ),
+                        modifier = Modifier.padding(innerPadding))
                 }
             }
         }
