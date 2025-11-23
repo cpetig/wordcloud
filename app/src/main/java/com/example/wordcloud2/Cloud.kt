@@ -30,7 +30,7 @@ data class Word (
 
 class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private val words = ArrayList<Word>()
-    private val baseFont = 30f
+    private val baseFont = 20f
     private val paint = Paint()
 
     init {
