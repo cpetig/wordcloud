@@ -9,7 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 
 data class ActiveWord(
     val text:String,
-    val color:Int,
+    val color:UInt,
 )
 
 @Composable
@@ -40,5 +40,5 @@ fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun WordPreview() {
-    ActiveWordCard(ActiveWord("Test", 0x1166ff))
+    ActiveWordCard(ActiveWord("Test", 0xff1166ffu))
 }

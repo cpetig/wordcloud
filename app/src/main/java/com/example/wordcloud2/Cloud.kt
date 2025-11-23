@@ -21,7 +21,7 @@ data class Word (
     var width: Int,
     var height: Int,
     val textSize: Float = 50f,
-    val color: Int = Color.BLACK
+    val color: UInt = 0xff000000u,
 ){}
 
 class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
@@ -98,7 +98,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         // Draw each word to the canvas at its calculated position
         for (word in words) {
             paint.textSize = word.textSize
-            //paint.color = word.color
+            paint.color = word.color.toInt()
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
             canvas.drawText(word.word, word.x, word.y, paint)
         }
