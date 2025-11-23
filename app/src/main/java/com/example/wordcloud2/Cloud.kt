@@ -2,9 +2,7 @@ package com.example.wordcloud2
 
 import android.content.Context
 import android.graphics.Canvas
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Card
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import android.graphics.Color
@@ -13,6 +11,7 @@ import android.graphics.Rect
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import androidx.compose.ui.viewinterop.AndroidView
 
 data class Word (
     val word: String,
@@ -47,12 +46,17 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             this.words.add(
                 Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), textSize, word.color)
             )
+            index.inc()
         }
         invalidate()
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
+
+        if (words.isEmpty()) {
+            return
+        }
 
         // Calculate the center of the canvas
         val centerX = width / 2f
@@ -97,6 +101,9 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     }
 
     private fun centerWordCloud() {
+        if (words.isEmpty()) {
+            return
+        }
         // get the highest point, lowest point, rightest point, and leftest point of the current words in the word cloud
         val extremePoints = findExtremePoints(words)
 
@@ -139,14 +146,14 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
 @Composable
 fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
-    val cloud = WordCloud(application, null)
-    cloud.setWords(entries)
-    Card(modifier=modifier) {
-        Column {
-            cloud
-//            Text(
-//                text = "Cloud",
-//            )
-        }
+    Card(modifier = modifier) {
+        AndroidView(
+            factory = {
+                WordCloud(it, null)
+            },
+            update = {
+                it.setWords(entries)
+            }
+        )
     }
 }
