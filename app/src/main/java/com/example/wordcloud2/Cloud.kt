@@ -11,6 +11,7 @@ import android.graphics.Rect
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.viewinterop.AndroidView
 
 data class Word (
@@ -160,4 +161,16 @@ fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
             }
         )
     }
+}
+
+@Preview
+@Composable
+private fun CloudPreview() {
+    val list = listOf(
+        ActiveWord("Abenteuer", 0xff009f00u),
+        ActiveWord("Begeisterung", 0xffff00ffu),
+        ActiveWord("Dankbarkeit", 0xff0000ffu),
+        ActiveWord("Ehrlichkeit", 0xffff0000u),
+    )
+    Cloud(entries = list)
 }
