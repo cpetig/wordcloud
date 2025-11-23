@@ -37,7 +37,7 @@ fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
                 Button(onClick = { /*TODO*/ }) {
                     Icon(
                         painter = painterResource(id = R.drawable.arrowdown),
-                        contentDescription = "Arrow down,
+                        contentDescription = "Arrow down",
                     )
                 }
                 Text(
