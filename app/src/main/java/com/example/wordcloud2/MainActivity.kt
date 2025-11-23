@@ -22,8 +22,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val list = listOf<ActiveWord>(
-            ActiveWord("First", 0x00ff00 ),
-            ActiveWord("Hello", 0xff00ff ),
+            ActiveWord("Abenteuer", 0x00ff00 ),
+            ActiveWord("Begeisterung", 0xff00ff ),
+            ActiveWord("Dankbarkeit", 0x0000ff ),
+            ActiveWord("Ehrlichkeit", 0xff0000 ),
         )
         setContent {
             WordCloud2Theme {
