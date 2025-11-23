@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val list = listOf(
-            ActiveWord("Abenteuer", 0xff00ff00u),
+            ActiveWord("Abenteuer", 0xff009f00u),
             ActiveWord("Begeisterung", 0xffff00ffu),
             ActiveWord("Dankbarkeit", 0xff0000ffu),
             ActiveWord("Ehrlichkeit", 0xffff0000u),

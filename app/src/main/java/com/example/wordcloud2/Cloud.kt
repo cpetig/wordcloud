@@ -5,7 +5,7 @@ import android.graphics.Canvas
 import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import android.graphics.Color
+//import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.util.AttributeSet
@@ -50,7 +50,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             this.words.add(
                 Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), textSize, word.color)
             )
-            index.inc()
+            index += 1
         }
         invalidate()
     }
