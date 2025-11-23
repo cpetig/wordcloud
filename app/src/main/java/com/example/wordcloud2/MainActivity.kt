@@ -1,13 +1,13 @@
 package com.example.wordcloud2
 
 import android.os.Bundle
+import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.viewinterop.AndroidView
@@ -30,14 +30,15 @@ class MainActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     AndroidView(
                         modifier = Modifier.padding(innerPadding),
-                        factory = {
-                            val view = android.view.LayoutInflater.from(it)
-                                .inflate(R.layout.main_panel, null)
+                        factory = { context ->
+                            val root = FrameLayout(context)
+                            val view = android.view.LayoutInflater.from(context)
+                                .inflate(R.layout.main_panel, root, false)
                             view.findViewById<ComposeView>(R.id.compose_view).setContent {
                                 WordCloud2Theme {
                                     Column {
-                                        ActiveWordsApp(words = list)
-                                        Cloud(entries = list)
+                                        ActiveWordsApp(words = list, modifier = Modifier.weight(1f))
+                                        Cloud(entries = list, modifier = Modifier.weight(1f))
                                     }
                                 }
                             }
