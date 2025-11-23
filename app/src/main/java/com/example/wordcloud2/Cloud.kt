@@ -35,6 +35,10 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
     fun setWords(words: List<ActiveWord>) {
         this.words.clear()
+        if (words.isEmpty()) {
+            invalidate()
+            return
+        }
         var index = 0
         val max = words.size
         for (word in words) {
@@ -94,7 +98,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         // Draw each word to the canvas at its calculated position
         for (word in words) {
             paint.textSize = word.textSize
-            //paint.color = getRandomColor()
+            //paint.color = word.color
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
             canvas.drawText(word.word, word.x, word.y, paint)
         }
@@ -134,8 +138,8 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             maxX = maxOf(maxX, word.x + word.width)
 
             // Find the highest and lowest points
-            minY = minOf(minY, word.y)
-            maxY = maxOf(maxY, word.y + word.height)
+            minY = minOf(minY, word.y - word.height)
+            maxY = maxOf(maxY, word.y)
         }
 
         return Quadrilateral(minX, minY, maxX, maxY)
