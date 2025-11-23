@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.View
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.graphics.withTranslation
 
 data class Word (
     val word: String,
@@ -22,6 +23,7 @@ data class Word (
     var width: Int,
     var height: Int,
     val textSize: Float = 50f,
+    var rotate: Boolean = false,
     val color: UInt = 0xff000000u,
 ){}
 
@@ -49,7 +51,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             val textBounds = Rect()
             paint.getTextBounds(word.text, 0, word.text.length, textBounds)
             this.words.add(
-                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), textSize, word.color)
+                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), textSize, false, word.color)
             )
             index += 1
         }
@@ -76,22 +78,28 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         mostFrequentWord.y = centerY
 
         // Set the radius for the circle
-        val radiusX = width / 4f
-        val radiusY = height / 4f
+        //val radiusX = width / 4f
+        //val radiusY = height / 4f
+        val turns = 20
+        val rot = Math.PI * 2 * turns * 2 / width
 
         // Place the other words in an oval pattern around the most frequent word
         for (i in 1 until words.size) {
             val word = words[i]
 
-            // Calculate the angle of the word based on its position in the oval
-            val angle = (2 * Math.PI * i) / words.size
+            for (pos in 0 until width / 2) {
+                word.x = (centerX + pos * Math.sin(pos * rot)).toFloat()
+                word.y = (centerY + pos * Math.cos(pos * rot)).toFloat()
 
-            // Calculate the x and y coordinates of the word based on its angle and the oval dimensions
-            word.x = centerX + radiusX * Math.cos(angle).toFloat()
-            word.y = centerY + radiusY * Math.sin(angle).toFloat()
-
-            // Adjust word positions to avoid overlapping
-            //adjustWordPosition(word, words.subList(0, i))
+                val ovlp = overlaps(words, i, word)
+                if (ovlp == 0) {
+                    break
+                }
+                if (ovlp < 0) {
+                    word.rotate = true
+                    break
+                }
+            }
         }
 
         centerWordCloud()
@@ -101,7 +109,69 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             paint.textSize = word.textSize
             paint.color = word.color.toInt()
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
-            canvas.drawText(word.word, word.x, word.y, paint)
+            if (word.rotate) {
+                canvas.withTranslation(word.x, word.y) {
+                    rotate(90f)
+                    drawText(word.word, -word.height / 2f, -word.width / 2f, paint)
+                }
+            } else {
+                canvas.drawText(word.word, word.x - word.width/2, word.y - word.height/2, paint)
+            }
+        }
+    }
+
+    private fun overlaps_sub(words: List<Word>, index: Int, word: Word): Boolean {
+        for (i in 0 until index) {
+            val otherWord = words[i]
+            val eff_width = if (otherWord.rotate) {
+                otherWord.height
+            } else {
+                otherWord.width
+            }
+            val eff_height = if (otherWord.rotate) {
+                otherWord.width
+            } else {
+                otherWord.height
+            }
+            // we calculate with half width
+            val dx = (word.x - otherWord.x) * 2
+            val dy = (word.y - otherWord.y) * 2
+            var overlap_x = false
+            if (dx < 0) {
+                if (dx + word.width + eff_width > 0) {
+                    overlap_x = true
+                }
+            } else {
+                if (dx - word.width - eff_width < 0) {
+                    overlap_x = true
+                }
+            }
+            if (overlap_x) {
+                if (dy < 0) {
+                    if (dy + word.height + eff_height > 0) {
+                        return true
+                    }
+                } else {
+                    if (dy - word.height - eff_height < 0) {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
+    }
+
+    private fun overlaps(words: List<Word>, index: Int, word: Word): Int {
+        if (overlaps_sub(words, index, word)) {
+            //Log.v("WordCloud", "overlaps ")
+            if (overlaps_sub(words, index, Word("", word.x, word.y, word.height, word.width, 0f, true, 0u))) {
+                return 1
+            }
+            else {
+                return -1
+            }
+        } else {
+            return 0
         }
     }
 
@@ -134,13 +204,24 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         var maxY = Float.MIN_VALUE
 
         for (word in words) {
+            val eff_width = if (word.rotate) {
+                word.height / 2
+            } else {
+                word.width / 2
+            }
+            val eff_height = if (word.rotate) {
+                word.width / 2
+            } else {
+                word.height / 2
+            }
+
             // Find the leftmost and rightmost points
-            minX = minOf(minX, word.x)
-            maxX = maxOf(maxX, word.x + word.width)
+            minX = minOf(minX, word.x - eff_width)
+            maxX = maxOf(maxX, word.x + eff_width)
 
             // Find the highest and lowest points
-            minY = minOf(minY, word.y - word.height)
-            maxY = maxOf(maxY, word.y)
+            minY = minOf(minY, word.y - eff_height)
+            maxY = maxOf(maxY, word.y + eff_height)
         }
 
         return Quadrilateral(minX, minY, maxX, maxY)
