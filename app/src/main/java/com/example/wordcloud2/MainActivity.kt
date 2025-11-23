@@ -177,8 +177,10 @@ class MainActivity : ComponentActivity() {
                                         } else {
                                             Column {
                                                 Cloud(entries = list, modifier = Modifier.weight(1f))
-                                                ActiveWordsApp(words = list, modifier = Modifier.weight(1f))
-                                                WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
+                                                Row {
+                                                    ActiveWordsApp(words = list, modifier = Modifier.weight(1f))
+                                                    WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
+                                                }
                                             }
                                         }
                                     }
