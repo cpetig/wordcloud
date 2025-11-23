@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 //import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.viewinterop.AndroidView
 import com.example.wordcloud2.ui.theme.WordCloud2Theme
 
 class MainActivity : ComponentActivity() {
@@ -32,42 +33,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             WordCloud2Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                    ActiveWordsApp(list,
-                        modifier = Modifier.padding(innerPadding))
+                    AndroidView(
+                        modifier = Modifier.padding(innerPadding),
+                        factory = { context ->
+                            android.view.LayoutInflater.from(context).inflate(R.layout.main_panel, null)
+                        }
+                    )
+                    //ActiveWordsApp(list,
+                    //    modifier = Modifier.padding(innerPadding))
                 }
             }
         }
     }
-}
-
-@Composable
-fun ActiveWordsApp(words: List<ActiveWord>, modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        for (word in words) {
-        //item(words) { word: ActiveWord ->
-//        words.forEach( word ->
-            ActiveWordCard(
-                entry = word,
-                //modifier = modfier.padding(8.dp),
-            )
-        }
-    }
-}
-
-@Composable
-fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
-    Card(modifier=modifier) {
-        Column {
-            Text(
-                text = entry.text,
-            )
-        }
-    }
-}
-
-@Preview
-@Composable
-private fun WordPreview() {
-    ActiveWordCard(ActiveWord("Test", 0x1166ff))
 }
