@@ -1,6 +1,7 @@
 package com.example.wordcloud2
 
 import android.os.Bundle
+import android.widget.LinearLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -27,9 +28,11 @@ class MainActivity : ComponentActivity() {
             ActiveWord("Dankbarkeit", 0x0000ff ),
             ActiveWord("Ehrlichkeit", 0xff0000 ),
         )
+        //let area = findFramentById(R.id.)
         setContent {
             WordCloud2Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
                     ActiveWordsApp(list,
                         modifier = Modifier.padding(innerPadding))
                 }
