@@ -40,7 +40,7 @@ fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
     Card(modifier=modifier) {
         Column {
             Text(
-                text = "Element"
+                text = entry.text,
             )
         }
     }
