@@ -22,6 +22,7 @@ data class Word (
     var y: Float,
     var width: Int,
     var height: Int,
+    var midY: Int,
     val textSize: Float = 50f,
     var rotate: Boolean = false,
     val color: UInt = 0xff000000u,
@@ -50,8 +51,9 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             paint.textSize = textSize
             val textBounds = Rect()
             paint.getTextBounds(word.text, 0, word.text.length, textBounds)
+            val midY = textBounds.centerY()
             this.words.add(
-                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), textSize, false, word.color)
+                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), midY, textSize, false, word.color)
             )
             index += 1
         }
@@ -68,6 +70,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         // Calculate the center of the canvas
         val centerX = width / 2f
         val centerY = height / 2f
+        val scale = centerY / centerX
 
         // Sort the words in descending order of frequency
 //        words.sortByDescending { it.frequency }
@@ -89,7 +92,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
             for (pos in 0 until width / 2) {
                 word.x = (centerX + pos * Math.sin(pos * rot)).toFloat()
-                word.y = (centerY + pos * Math.cos(pos * rot)).toFloat()
+                word.y = (centerY + pos * scale * Math.cos(pos * rot)).toFloat()
 
                 val ovlp = overlaps(words, i, word)
                 if (ovlp == 0) {
@@ -111,11 +114,11 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
             if (word.rotate) {
                 canvas.withTranslation(word.x, word.y) {
-                    rotate(90f)
-                    drawText(word.word, -word.height / 2f, -word.width / 2f, paint)
+                    rotate(270f)
+                    drawText(word.word, -word.width / 2f, -word.height / 2f - word.midY, paint)
                 }
             } else {
-                canvas.drawText(word.word, word.x - word.width/2, word.y - word.height/2, paint)
+                canvas.drawText(word.word, word.x - word.width/2, word.y - word.height/2 - word.midY, paint)
             }
         }
     }
@@ -164,7 +167,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
     private fun overlaps(words: List<Word>, index: Int, word: Word): Int {
         if (overlaps_sub(words, index, word)) {
             //Log.v("WordCloud", "overlaps ")
-            if (overlaps_sub(words, index, Word("", word.x, word.y, word.height, word.width, 0f, true, 0u))) {
+            if (overlaps_sub(words, index, Word("", word.x, word.y, word.height, word.width, 0, 0f, true, 0u))) {
                 return 1
             }
             else {

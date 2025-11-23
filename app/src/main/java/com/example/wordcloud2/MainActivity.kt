@@ -24,6 +24,14 @@ class MainActivity : ComponentActivity() {
             ActiveWord("Begeisterung", 0xffff00ffu),
             ActiveWord("Dankbarkeit", 0xff0000ffu),
             ActiveWord("Ehrlichkeit", 0xffff0000u),
+            ActiveWord("Abenteuer", 0xff009f00u),
+            ActiveWord("Begeisterung", 0xffff00ffu),
+            ActiveWord("Dankbarkeit", 0xff0000ffu),
+            ActiveWord("Ehrlichkeit", 0xffff0000u),
+            ActiveWord("Abenteuer", 0xff009f00u),
+            ActiveWord("Begeisterung", 0xffff00ffu),
+            ActiveWord("Dankbarkeit", 0xff0000ffu),
+            ActiveWord("Ehrlichkeit", 0xffff0000u),
         )
         setContent {
             WordCloud2Theme {
