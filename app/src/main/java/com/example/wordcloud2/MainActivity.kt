@@ -1,53 +1,50 @@
 package com.example.wordcloud2
 
 import android.os.Bundle
-import android.widget.LinearLayout
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Column
-//import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.Card
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-//import androidx.compose.ui.unit.dp
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.wordcloud2.ui.theme.WordCloud2Theme
+import com.example.wordcloud2.ActiveWord
+import com.example.wordcloud2.ActiveWordsApp
+import com.example.wordcloud2.Cloud
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //enableEdgeToEdge()
-        val list = listOf<ActiveWord>(
-            ActiveWord("Abenteuer", 0x00ff00 ),
-            ActiveWord("Begeisterung", 0xff00ff ),
-            ActiveWord("Dankbarkeit", 0x0000ff ),
-            ActiveWord("Ehrlichkeit", 0xff0000 ),
+        val list = listOf(
+            ActiveWord("Abenteuer", 0x00ff00),
+            ActiveWord("Begeisterung", 0xff00ff),
+            ActiveWord("Dankbarkeit", 0x0000ff),
+            ActiveWord("Ehrlichkeit", 0xff0000),
         )
-        //let area = findFramentById(R.id.)
         setContent {
             WordCloud2Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     AndroidView(
                         modifier = Modifier.padding(innerPadding),
-                        factory = { context ->
-                            android.view.LayoutInflater.from(context).inflate(R.layout.main_panel, null)
+                        factory = {
+                            val view = android.view.LayoutInflater.from(it)
+                                .inflate(R.layout.main_panel, null)
+                            view.findViewById<ComposeView>(R.id.compose_view).setContent {
+                                WordCloud2Theme {
+                                    Column {
+                                        ActiveWordsApp(words = list)
+                                        Cloud(entries = list)
+                                    }
+                                }
+                            }
+                            view
                         }
                     )
-                    //ActiveWordsApp(list,
-                    //    modifier = Modifier.padding(innerPadding))
                 }
-            }
-        }
-        findViewById<ComposeView>(R.id.active_words_compose_view).setContent {
-            WordCloud2Theme {
-                ActiveWordsApp(words = list)
             }
         }
     }
