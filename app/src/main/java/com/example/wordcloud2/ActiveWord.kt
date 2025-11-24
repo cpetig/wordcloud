@@ -65,7 +65,7 @@ fun ActiveWordCard(
             Text(
                 text = entry.text,
                 color = Color(entry.color.toInt()),
-                fontSize = 25.sp,
+                fontSize = 20.sp,
             )
             IconButton(onClick = onDelete) {
                 Icon(
