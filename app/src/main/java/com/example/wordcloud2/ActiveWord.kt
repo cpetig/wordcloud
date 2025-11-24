@@ -1,7 +1,8 @@
 package com.example.wordcloud2
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -15,24 +16,33 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 
 data class ActiveWord(
-    val text:String,
-    val color:UInt,
+    val text: String,
+    val color: UInt,
 )
 
 @Composable
-fun ActiveWordsApp(words: List<ActiveWord>, modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        for (word in words) {
+fun ActiveWordsApp(
+    words: List<ActiveWord>,
+    onDelete: (ActiveWord) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(modifier = modifier) {
+        items(words) { word ->
             ActiveWordCard(
                 entry = word,
+                onDelete = { onDelete(word) }
             )
         }
     }
 }
 
 @Composable
-fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
-    Card(modifier=modifier) {
+fun ActiveWordCard(
+    entry: ActiveWord,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { /*TODO*/ }) {
                 Icon(
@@ -51,7 +61,7 @@ fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
                 color = Color(entry.color.toInt()),
                 fontSize = 25.sp,
             )
-            IconButton(onClick = { /*TODO*/ }) {
+            IconButton(onClick = onDelete) {
                 Icon(
                     painter = painterResource(id = R.drawable.delete),
                     contentDescription = "Remove from list",
@@ -64,5 +74,5 @@ fun ActiveWordCard(entry: ActiveWord, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun WordPreview() {
-    ActiveWordCard(ActiveWord("Test", 0xff1166ffu))
+    ActiveWordCard(ActiveWord("Test", 0xff1166ffu), onDelete = {})
 }
