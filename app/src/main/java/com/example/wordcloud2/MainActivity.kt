@@ -65,7 +65,11 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Ehrlichkeit", 0xffff0000u)
                 )
             }
-            val onDelete = { word: ActiveWord -> list.remove(word) }
+            //val onDelete = { word: ActiveWord -> list.remove(word) }
+            val onDelete: (ActiveWord) -> Unit = { word ->
+                list.remove(word)
+                Unit
+            }
 
             WordCloud2Theme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
