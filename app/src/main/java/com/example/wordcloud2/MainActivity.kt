@@ -65,10 +65,18 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Ehrlichkeit", 0xffff0000u)
                 )
             }
-            //val onDelete = { word: ActiveWord -> list.remove(word) }
-            val onDelete: (ActiveWord) -> Unit = { word ->
-                list.remove(word)
-                Unit
+            val onDelete: (ActiveWord) -> Unit = { list.remove(it) }
+            val onMoveUp: (ActiveWord) -> Unit = { word ->
+                val index = list.indexOf(word)
+                if (index > 0) {
+                    list.removeAt(index).also { list.add(index - 1, it) }
+                }
+            }
+            val onMoveDown: (ActiveWord) -> Unit = { word ->
+                val index = list.indexOf(word)
+                if (index < list.size - 1 && index != -1) {
+                    list.removeAt(index).also { list.add(index + 1, it) }
+                }
             }
 
             WordCloud2Theme {
@@ -86,7 +94,13 @@ class MainActivity : ComponentActivity() {
                                             Row {
                                                 Cloud(entries = list, modifier = Modifier.weight(2f))
                                                 Column(modifier = Modifier.weight(1f)) {
-                                                    ActiveWordsApp(words = list, onDelete = onDelete, modifier = Modifier.weight(1f))
+                                                    ActiveWordsApp(
+                                                        words = list,
+                                                        onDelete = onDelete,
+                                                        onMoveUp = onMoveUp,
+                                                        onMoveDown = onMoveDown,
+                                                        modifier = Modifier.weight(1f)
+                                                    )
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
                                                 }
                                             }
@@ -94,7 +108,13 @@ class MainActivity : ComponentActivity() {
                                             Column {
                                                 Cloud(entries = list, modifier = Modifier.weight(2f))
                                                 Row(modifier = Modifier.weight(1f)) {
-                                                    ActiveWordsApp(words = list, onDelete = onDelete, modifier = Modifier.weight(1f))
+                                                    ActiveWordsApp(
+                                                        words = list,
+                                                        onDelete = onDelete,
+                                                        onMoveUp = onMoveUp,
+                                                        onMoveDown = onMoveDown,
+                                                        modifier = Modifier.weight(1f)
+                                                    )
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
                                                 }
                                             }

@@ -24,13 +24,17 @@ data class ActiveWord(
 fun ActiveWordsApp(
     words: List<ActiveWord>,
     onDelete: (ActiveWord) -> Unit,
+    onMoveUp: (ActiveWord) -> Unit,
+    onMoveDown: (ActiveWord) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
         items(words) { word ->
             ActiveWordCard(
                 entry = word,
-                onDelete = { onDelete(word) }
+                onDelete = { onDelete(word) },
+                onMoveUp = { onMoveUp(word) },
+                onMoveDown = { onMoveDown(word) }
             )
         }
     }
@@ -40,17 +44,19 @@ fun ActiveWordsApp(
 fun ActiveWordCard(
     entry: ActiveWord,
     onDelete: () -> Unit,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { /*TODO*/ }) {
+            IconButton(onClick = onMoveUp) {
                 Icon(
                     painter = painterResource(id = R.drawable.arrowup),
                     contentDescription = "More important",
                 )
             }
-            IconButton(onClick = { /*TODO*/ }) {
+            IconButton(onClick = onMoveDown) {
                 Icon(
                     painter = painterResource(id = R.drawable.arrowdown),
                     contentDescription = "Less important",
@@ -74,5 +80,10 @@ fun ActiveWordCard(
 @Preview
 @Composable
 private fun WordPreview() {
-    ActiveWordCard(ActiveWord("Test", 0xff1166ffu), onDelete = {})
+    ActiveWordCard(
+        ActiveWord("Test", 0xff1166ffu),
+        onDelete = {},
+        onMoveUp = {},
+        onMoveDown = {}
+    )
 }
