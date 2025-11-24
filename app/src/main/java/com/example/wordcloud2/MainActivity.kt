@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
                                     BoxWithConstraints {
                                         if (this.maxWidth > 800.dp) {
                                             Row {
-                                                Cloud(entries = list, modifier = Modifier.weight(1f))
+                                                Cloud(entries = list, modifier = Modifier.weight(2f))
                                                 Column(modifier = Modifier.weight(1f)) {
                                                     ActiveWordsApp(words = list, onDelete = onDelete, modifier = Modifier.weight(1f))
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
                                             }
                                         } else {
                                             Column {
-                                                Cloud(entries = list, modifier = Modifier.weight(1f))
+                                                Cloud(entries = list, modifier = Modifier.weight(2f))
                                                 Row(modifier = Modifier.weight(1f)) {
                                                     ActiveWordsApp(words = list, onDelete = onDelete, modifier = Modifier.weight(1f))
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
