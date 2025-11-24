@@ -169,7 +169,7 @@ class MainActivity : ComponentActivity() {
                                         if (this.maxWidth > 800.dp) {
                                             Row {
                                                 Cloud(entries = list, modifier = Modifier.weight(1f))
-                                                Column {
+                                                Column(modifier = Modifier.weight(0.5f)) {
                                                     ActiveWordsApp(words = list, modifier = Modifier.weight(1f))
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
                                                 }
@@ -177,7 +177,7 @@ class MainActivity : ComponentActivity() {
                                         } else {
                                             Column {
                                                 Cloud(entries = list, modifier = Modifier.weight(1f))
-                                                Row {
+                                                Row(modifier = Modifier.weight(0.5f)) {
                                                     ActiveWordsApp(words = list, modifier = Modifier.weight(1f))
                                                     WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
                                                 }
