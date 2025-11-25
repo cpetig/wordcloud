@@ -73,7 +73,7 @@ fun ActiveWordCard(
             )
             IconButton(onClick = onDelete) {
                 Icon(
-                    painter = painterResource(id = R.drawable.delete),
+                    painter = painterResource(id = R.drawable.circleminus),
                     contentDescription = "Remove from list",
                     modifier = Modifier.size(20.dp)
                 )
