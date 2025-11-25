@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.wordcloud2.ui.theme.WordCloud2Theme
+import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
     private val allWords: WordList = WordList(listOf(
@@ -55,14 +56,6 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Begeisterung", 0xffff00ffu),
                     ActiveWord("Dankbarkeit", 0xff0000ffu),
                     ActiveWord("Ehrlichkeit", 0xffff0000u),
-                    ActiveWord("Abenteuer", 0xff009f00u),
-                    ActiveWord("Begeisterung", 0xffff00ffu),
-                    ActiveWord("Dankbarkeit", 0xff0000ffu),
-                    ActiveWord("Ehrlichkeit", 0xffff0000u),
-                    ActiveWord("Abenteuer", 0xff009f00u),
-                    ActiveWord("Begeisterung", 0xffff00ffu),
-                    ActiveWord("Dankbarkeit", 0xff0000ffu),
-                    ActiveWord("Ehrlichkeit", 0xffff0000u)
                 )
             }
             val onDelete: (ActiveWord) -> Unit = { list.remove(it) }
@@ -77,6 +70,10 @@ class MainActivity : ComponentActivity() {
                 if (index < list.size - 1 && index != -1) {
                     list.removeAt(index).also { list.add(index + 1, it) }
                 }
+            }
+            val onAddWord: (String) -> Unit = { word ->
+                val randomColor = Random.nextInt(0, 0xFFFFFF).toUInt() or 0xFF000000u
+                list.add(ActiveWord(word, randomColor))
             }
 
             WordCloud2Theme {
@@ -101,7 +98,7 @@ class MainActivity : ComponentActivity() {
                                                         onMoveDown = onMoveDown,
                                                         modifier = Modifier.weight(1f)
                                                     )
-                                                    WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
+                                                    WordListApp(wordList = allWords, onAddWord = onAddWord, modifier = Modifier.weight(1f))
                                                 }
                                             }
                                         } else {
@@ -115,7 +112,7 @@ class MainActivity : ComponentActivity() {
                                                         onMoveDown = onMoveDown,
                                                         modifier = Modifier.weight(1f)
                                                     )
-                                                    WordListApp(wordList = allWords, modifier = Modifier.weight(1f))
+                                                    WordListApp(wordList = allWords, onAddWord = onAddWord, modifier = Modifier.weight(1f))
                                                 }
                                             }
                                         }

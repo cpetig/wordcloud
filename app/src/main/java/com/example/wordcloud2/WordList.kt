@@ -15,20 +15,28 @@ data class WordList(
 )
 
 @Composable
-fun WordListApp(wordList: WordList, modifier: Modifier = Modifier) {
+fun WordListApp(
+    wordList: WordList,
+    onAddWord: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     LazyColumn(modifier = modifier) {
         items(wordList.words) { word ->
-            WordCard(word)
+            WordCard(word = word, onAddWord = { onAddWord(word) })
         }
     }
 }
 
 @Composable
-fun WordCard(word: String, modifier: Modifier = Modifier) {
-    Card(modifier=modifier) {
+fun WordCard(
+    word: String,
+    onAddWord: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(modifier = modifier) {
         Row {
             Text(text = word, fontSize = 20.sp)
-            Button(onClick = {}, content = { Text(text = "[+]") })
+            Button(onClick = onAddWord, content = { Text(text = "[+]") })
         }
     }
 }
