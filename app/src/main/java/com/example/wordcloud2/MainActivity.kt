@@ -23,32 +23,6 @@ import com.example.wordcloud2.ui.theme.WordCloud2Theme
 import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
-    private val allWords: WordList = WordList(mutableListOf(
-            "Abenteuer", "Abwechslung", "Achtsamkeit", "Ästhetik", "Akzeptanz",
-            "Anerkennung", "Anstand", "Ausgeglichenheit", "Austausch", "Authentizität",
-            "Begeisterung", "Beliebtheit", "Berühmtheit", "Bescheidenheit", "Beziehungen",
-            "Bildung", "Dankbarkeit", "Demokratie", "Demut", "Direktheit",
-            "Diskretion", "Disziplin", "Diversität", "Ehre", "Ehrlichkeit",
-            "Eigenständigkeit", "Einen Unterschied machen", "Einfachheit", "Einfallsreichtum", "Einfluss",
-            "Einzigartigkeit", "Empathie", "Energie", "Entspannung", "Erfahrung",
-            "Erfolg", "Fairness", "Familie", "Fantasie", "Fleiß",
-            "Flexibilität", "Freiheit", "Freude", "Freundlichkeit", "Freundschaft",
-            "Frieden", "Fülle", "Gelassenheit", "Genuss", "Genügsamkeit",
-            "Gerechtigkeit", "Geselligkeit", "Gesundheit", "Glaube", "Glaubwürdigkeit",
-            "Großzügigkeit", "Güte", "Harmonie", "Heilung", "Heiterkeit",
-            "Herzlichkeit", "Humor", "Klarheit", "Konformität", "Kontrolle",
-            "Kreativität", "Lebendigkeit", "Leichtigkeit", "Leidenschaft", "Lernen",
-            "Liebe", "Loyalität", "Minimalismus", "Mitgefühl", "Mut",
-            "Nachhaltigkeit", "Neugierde", "Nächstenliebe", "Offenheit", "Optimismus",
-            "Ordnung", "Persönliches Wachstum", "Pünktlichkeit", "Religion", "Respekt",
-            "Risikobereitschaft", "Romantik", "Ruhe", "Ruhm", "Schönheit",
-            "Selbsterkenntnis", "Selbstvertrauen", "Sicherheit", "Sinn", "Sorgfalt",
-            "Spaß", "Spiritualität", "Sportlichkeit", "Stille", "Teamgeist",
-            "Teilen", "Toleranz", "Unabhängigkeit", "Verantwortung", "Vertrauen",
-            "Wahrheit", "Weisheit", "Weiterentwicklung", "Wertschätzung", "Wissen",
-            "Wohlstand", "Zuverlässigkeit", "Zuversicht"
-        ))
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -61,6 +35,34 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Ehrlichkeit", 0xffff0000u),
                 )
             }
+            val allWordsList = remember {
+                mutableStateListOf(
+                    "Abenteuer", "Abwechslung", "Achtsamkeit", "Ästhetik", "Akzeptanz",
+                    "Anerkennung", "Anstand", "Ausgeglichenheit", "Austausch", "Authentizität",
+                    "Begeisterung", "Beliebtheit", "Berühmtheit", "Bescheidenheit", "Beziehungen",
+                    "Bildung", "Dankbarkeit", "Demokratie", "Demut", "Direktheit",
+                    "Diskretion", "Disziplin", "Diversität", "Ehre", "Ehrlichkeit",
+                    "Eigenständigkeit", "Einen Unterschied machen", "Einfachheit", "Einfallsreichtum", "Einfluss",
+                    "Einzigartigkeit", "Empathie", "Energie", "Entspannung", "Erfahrung",
+                    "Erfolg", "Fairness", "Familie", "Fantasie", "Fleiß",
+                    "Flexibilität", "Freiheit", "Freude", "Freundlichkeit", "Freundschaft",
+                    "Frieden", "Fülle", "Gelassenheit", "Genuss", "Genügsamkeit",
+                    "Gerechtigkeit", "Geselligkeit", "Gesundheit", "Glaube", "Glaubwürdigkeit",
+                    "Großzügigkeit", "Güte", "Harmonie", "Heilung", "Heiterkeit",
+                    "Herzlichkeit", "Humor", "Klarheit", "Konformität", "Kontrolle",
+                    "Kreativität", "Lebendigkeit", "Leichtigkeit", "Leidenschaft", "Lernen",
+                    "Liebe", "Loyalität", "Minimalismus", "Mitgefühl", "Mut",
+                    "Nachhaltigkeit", "Neugierde", "Nächstenliebe", "Offenheit", "Optimismus",
+                    "Ordnung", "Persönliches Wachstum", "Pünktlichkeit", "Religion", "Respekt",
+                    "Risikobereitschaft", "Romantik", "Ruhe", "Ruhm", "Schönheit",
+                    "Selbsterkenntnis", "Selbstvertrauen", "Sicherheit", "Sinn", "Sorgfalt",
+                    "Spaß", "Spiritualität", "Sportlichkeit", "Stille", "Teamgeist",
+                    "Teilen", "Toleranz", "Unabhängigkeit", "Verantwortung", "Vertrauen",
+                    "Wahrheit", "Weisheit", "Weiterentwicklung", "Wertschätzung", "Wissen",
+                    "Wohlstand", "Zuverlässigkeit", "Zuversicht"
+                )
+            }
+            val allWords = WordList(allWordsList)
             var showDialog by remember { mutableStateOf(false) }
 
             val onDelete: (ActiveWord) -> Unit = { list.remove(it) }
@@ -83,7 +85,7 @@ class MainActivity : ComponentActivity() {
             val onEdit = { showDialog = true }
             val onDialogDismiss = { showDialog = false }
             val onDialogConfirm = { word: String ->
-                (allWords.words as MutableList<String>).add(word)
+                allWordsList.add(word)
                 showDialog = false
             }
 
