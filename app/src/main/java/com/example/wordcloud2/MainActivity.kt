@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,6 +21,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.wordcloud2.ui.theme.WordCloud2Theme
+import java.util.Collections
 import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
@@ -29,16 +29,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val list = rememberSaveable {
-                mutableStateListOf(
+            var list by rememberSaveable {
+                mutableStateOf(listOf(
                     ActiveWord("Abenteuer", 0xff009f00.toInt()),
                     ActiveWord("Begeisterung", 0xffff00ff.toInt()),
                     ActiveWord("Dankbarkeit", 0xff0000ff.toInt()),
                     ActiveWord("Ehrlichkeit", 0xffff0000.toInt()),
-                )
+                ))
             }
-            val allWordsList = rememberSaveable {
-                mutableStateListOf(
+            var allWordsList by rememberSaveable {
+                mutableStateOf(listOf(
                     "Abenteuer", "Abwechslung", "Achtsamkeit", "Ästhetik", "Akzeptanz",
                     "Anerkennung", "Anstand", "Ausgeglichenheit", "Austausch", "Authentizität",
                     "Begeisterung", "Beliebtheit", "Berühmtheit", "Bescheidenheit", "Beziehungen",
@@ -62,41 +62,44 @@ class MainActivity : ComponentActivity() {
                     "Teilen", "Toleranz", "Unabhängigkeit", "Verantwortung", "Vertrauen",
                     "Wahrheit", "Weisheit", "Weiterentwicklung", "Wertschätzung", "Wissen",
                     "Wohlstand", "Zuverlässigkeit", "Zuversicht"
-                )
+                ))
             }
             val allWords = WordList(allWordsList)
             var showDialog by remember { mutableStateOf(false) }
 
-            val onDelete: (ActiveWord) -> Unit = { list.remove(it) }
+            val onDelete: (ActiveWord) -> Unit = { list = list - it }
             val onMoveUp: (ActiveWord) -> Unit = { word ->
                 val index = list.indexOf(word)
                 if (index > 0) {
-                    list.removeAt(index).also { list.add(index - 1, it) }
+                    val mutableList = list.toMutableList()
+                    Collections.swap(mutableList, index, index - 1)
+                    list = mutableList
                 }
             }
             val onMoveDown: (ActiveWord) -> Unit = { word ->
                 val index = list.indexOf(word)
-                if (index < list.size - 1 && index != -1) {
-                    list.removeAt(index).also { list.add(index + 1, it) }
+                if (index != -1 && index < list.size - 1) {
+                    val mutableList = list.toMutableList()
+                    Collections.swap(mutableList, index, index + 1)
+                    list = mutableList
                 }
             }
             val onAddWord: (String) -> Unit = { word ->
-                var r = Random.nextInt(0,255)
-                var g = Random.nextInt(0,255)
-                var b = Random.nextInt(0,255)
-                if (r+g+b >= 2*255) {
+                var r = Random.nextInt(0, 255)
+                var g = Random.nextInt(0, 255)
+                var b = Random.nextInt(0, 255)
+                if (r + g + b >= 2 * 255) {
                     r = 255 - r
                     g = 255 - g
                     b = 255 - b
                 }
-                val randomColor = (r shl 16) or (g shl 8) or b or 0xFF000000u.toInt()
-                list.add(ActiveWord(word, randomColor))
+                val randomColor = (r shl 16) or (g shl 8) or b or 0xFF000000.toInt()
+                list = list + ActiveWord(word, randomColor)
             }
             val onEdit = { showDialog = true }
             val onDialogDismiss = { showDialog = false }
             val onDialogConfirm = { word: String ->
-                allWordsList.add(word)
-                allWordsList.sort()
+                allWordsList = (allWordsList + word).sorted()
                 showDialog = false
             }
 
