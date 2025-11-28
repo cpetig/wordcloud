@@ -52,6 +52,8 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     //implementation(libs.androidx.slidingpanelayout)
     implementation("androidx.slidingpanelayout:slidingpanelayout:1.2.0")
+    implementation("androidx.print:print:1.1.0-alpha01")
+    implementation(libs.androidx.compose.material.icons.extended.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

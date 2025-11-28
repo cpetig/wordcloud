@@ -1,6 +1,7 @@
 package com.example.wordcloud2
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
@@ -12,18 +13,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-//import androidx.compose.material.icons.filled.Print
+import androidx.compose.material.icons.filled.Print
 import androidx.compose.material3.Card
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.withTranslation
+import androidx.print.PrintHelper
 
 data class Word (
     val word: String,
@@ -241,26 +244,39 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
 @Composable
 fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val wordCloud = remember { WordCloud(context, null) }
+
     Box(modifier = modifier) {
         Card(modifier = Modifier.fillMaxSize()) {
             AndroidView(
-                factory = {
-                    WordCloud(it, null)
-                },
+                factory = { wordCloud },
                 update = {
                     it.setWords(entries)
                 }
             )
         }
         FloatingActionButton(
-            onClick = { /* TODO: Implement print action */ },
+            onClick = {
+                if (PrintHelper.systemSupportsPrint()) {
+                    val bitmap = Bitmap.createBitmap(wordCloud.width, wordCloud.height, Bitmap.Config.ARGB_8888)
+                    val canvas = Canvas(bitmap)
+                    wordCloud.draw(canvas)
+
+                    PrintHelper(context).apply {
+                        scaleMode = PrintHelper.SCALE_MODE_FIT
+                    }.printBitmap("WordCloud-print", bitmap)
+                }
+            },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)
         ) {
-            Icon(painter = painterResource(id = R.drawable.printer),
+            Icon(
+                Icons.Filled.Print,
                 contentDescription = "Print the cloud",
-                modifier = Modifier.size(24.dp))
+                modifier = Modifier.size(24.dp)
+            )
         }
     }
 }
