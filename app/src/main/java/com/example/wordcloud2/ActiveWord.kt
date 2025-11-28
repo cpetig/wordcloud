@@ -23,7 +23,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class ActiveWord(
     val text: String,
-    val color: UInt,
+    val color: Int,
 ) : Parcelable
 
 @Composable
@@ -78,7 +78,7 @@ fun ActiveWordCard(
             }
             Text(
                 text = entry.text,
-                color = Color(entry.color.toInt()),
+                color = Color(entry.color),
                 fontSize = 20.sp,
             )
             IconButton(onClick = onDelete) {
@@ -96,7 +96,7 @@ fun ActiveWordCard(
 @Composable
 private fun WordPreview() {
     ActiveWordCard(
-        ActiveWord("Test", 0xff1166ffu),
+        ActiveWord("Test", 0xff1166ff.toInt()),
         onDelete = {},
         onMoveUp = {},
         onMoveDown = {}

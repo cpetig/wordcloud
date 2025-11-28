@@ -31,10 +31,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val list = rememberSaveable {
                 mutableStateListOf(
-                    ActiveWord("Abenteuer", 0xff009f00u),
-                    ActiveWord("Begeisterung", 0xffff00ffu),
-                    ActiveWord("Dankbarkeit", 0xff0000ffu),
-                    ActiveWord("Ehrlichkeit", 0xffff0000u),
+                    ActiveWord("Abenteuer", 0xff009f00.toInt()),
+                    ActiveWord("Begeisterung", 0xffff00ff.toInt()),
+                    ActiveWord("Dankbarkeit", 0xff0000ff.toInt()),
+                    ActiveWord("Ehrlichkeit", 0xffff0000.toInt()),
                 )
             }
             val allWordsList = rememberSaveable {
@@ -81,7 +81,15 @@ class MainActivity : ComponentActivity() {
                 }
             }
             val onAddWord: (String) -> Unit = { word ->
-                val randomColor = Random.nextInt(0, 0xFFFFFF).toUInt() or 0xFF000000u
+                var r = Random.nextInt(0,255)
+                var g = Random.nextInt(0,255)
+                var b = Random.nextInt(0,255)
+                if (r+g+b >= 2*255) {
+                    r = 255 - r
+                    g = 255 - g
+                    b = 255 - b
+                }
+                val randomColor = (r shl 16) or (g shl 8) or b or 0xFF000000u.toInt()
                 list.add(ActiveWord(word, randomColor))
             }
             val onEdit = { showDialog = true }

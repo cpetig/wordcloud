@@ -77,7 +77,7 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             val midY = textBounds.centerY()
             val offsX = textBounds.left
             this.words.add(
-                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), midY, offsX, textSize, false, word.color)
+                Word(word.text, 0f, 0f, textBounds.width(), textBounds.height(), midY, offsX, textSize, false, word.color.toUInt())
             )
             index += 1
         }
@@ -293,10 +293,10 @@ fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
 @Composable
 private fun CloudPreview() {
     val list = listOf(
-        ActiveWord("Abenteuer", 0xff009f00u),
-        ActiveWord("Begeisterung", 0xffff00ffu),
-        ActiveWord("Dankbarkeit", 0xff0000ffu),
-        ActiveWord("Ehrlichkeit", 0xffff0000u),
+        ActiveWord("Abenteuer", 0xff009f00.toInt()),
+        ActiveWord("Begeisterung", 0xffff00ffu.toInt()),
+        ActiveWord("Dankbarkeit", 0xff0000ffu.toInt()),
+        ActiveWord("Ehrlichkeit", 0xffff0000u.toInt()),
     )
     Cloud(entries = list)
 }
