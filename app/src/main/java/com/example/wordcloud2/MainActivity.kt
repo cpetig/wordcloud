@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -90,12 +91,15 @@ class MainActivity : ComponentActivity() {
                 showDialog = false
             }
 
-            if (showDialog) {
-                AddWordDialog(onDismiss = onDialogDismiss, onConfirm = onDialogConfirm)
-            }
-
             WordCloud2Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                if (showDialog) {
+                    AddWordDialog(onDismiss = onDialogDismiss, onConfirm = onDialogConfirm)
+                }
+
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    containerColor = Color.White
+                ) { innerPadding ->
                     AndroidView(
                         modifier = Modifier.padding(innerPadding),
                         factory = { context ->
@@ -103,45 +107,43 @@ class MainActivity : ComponentActivity() {
                             val view = android.view.LayoutInflater.from(context)
                                 .inflate(R.layout.main_panel, root, false)
                             view.findViewById<ComposeView>(R.id.compose_view).setContent {
-                                WordCloud2Theme {
-                                    BoxWithConstraints {
-                                        if (this.maxWidth > 800.dp) {
-                                            Row {
-                                                Cloud(entries = list, modifier = Modifier.weight(2f))
-                                                Column(modifier = Modifier.weight(1f)) {
-                                                    ActiveWordsApp(
-                                                        words = list,
-                                                        onDelete = onDelete,
-                                                        onMoveUp = onMoveUp,
-                                                        onMoveDown = onMoveDown,
-                                                        modifier = Modifier.weight(1f)
-                                                    )
-                                                    WordListApp(
-                                                        wordList = allWords,
-                                                        onAddWord = onAddWord,
-                                                        onEdit = onEdit,
-                                                        modifier = Modifier.weight(1f)
-                                                    )
-                                                }
+                                BoxWithConstraints {
+                                    if (this.maxWidth > 800.dp) {
+                                        Row {
+                                            Cloud(entries = list, modifier = Modifier.weight(2f))
+                                            Column(modifier = Modifier.weight(1f)) {
+                                                ActiveWordsApp(
+                                                    words = list,
+                                                    onDelete = onDelete,
+                                                    onMoveUp = onMoveUp,
+                                                    onMoveDown = onMoveDown,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                WordListApp(
+                                                    wordList = allWords,
+                                                    onAddWord = onAddWord,
+                                                    onEdit = onEdit,
+                                                    modifier = Modifier.weight(1f)
+                                                )
                                             }
-                                        } else {
-                                            Column {
-                                                Cloud(entries = list, modifier = Modifier.weight(2f))
-                                                Row(modifier = Modifier.weight(1f)) {
-                                                    ActiveWordsApp(
-                                                        words = list,
-                                                        onDelete = onDelete,
-                                                        onMoveUp = onMoveUp,
-                                                        onMoveDown = onMoveDown,
-                                                        modifier = Modifier.weight(1f)
-                                                    )
-                                                    WordListApp(
-                                                        wordList = allWords,
-                                                        onAddWord = onAddWord,
-                                                        onEdit = onEdit,
-                                                        modifier = Modifier.weight(1f)
-                                                    )
-                                                }
+                                        }
+                                    } else {
+                                        Column {
+                                            Cloud(entries = list, modifier = Modifier.weight(2f))
+                                            Row(modifier = Modifier.weight(1f)) {
+                                                ActiveWordsApp(
+                                                    words = list,
+                                                    onDelete = onDelete,
+                                                    onMoveUp = onMoveUp,
+                                                    onMoveDown = onMoveDown,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                WordListApp(
+                                                    wordList = allWords,
+                                                    onAddWord = onAddWord,
+                                                    onEdit = onEdit,
+                                                    modifier = Modifier.weight(1f)
+                                                )
                                             }
                                         }
                                     }

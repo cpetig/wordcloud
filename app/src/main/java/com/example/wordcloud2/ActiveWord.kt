@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -50,20 +51,26 @@ fun ActiveWordCard(
     onMoveDown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Card(modifier = modifier) {
+    Card(
+        modifier = modifier,
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.White
+        )
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onMoveUp) {
                 Icon(
                     painter = painterResource(id = R.drawable.arrowup),
                     contentDescription = "More important",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
             IconButton(onClick = onMoveDown) {
                 Icon(
                     painter = painterResource(id = R.drawable.arrowdown),
                     contentDescription = "Less important",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
             Text(
@@ -73,9 +80,9 @@ fun ActiveWordCard(
             )
             IconButton(onClick = onDelete) {
                 Icon(
-                    painter = painterResource(id = R.drawable.circleminus),
+                    painter = painterResource(id = R.drawable.delete),
                     contentDescription = "Remove from list",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
