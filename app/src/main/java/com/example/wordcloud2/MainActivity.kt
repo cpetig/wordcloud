@@ -10,8 +10,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
@@ -20,7 +23,7 @@ import com.example.wordcloud2.ui.theme.WordCloud2Theme
 import kotlin.random.Random
 
 class MainActivity : ComponentActivity() {
-    private val allWords: WordList = WordList(listOf(
+    private val allWords: WordList = WordList(mutableListOf(
             "Abenteuer", "Abwechslung", "Achtsamkeit", "Ästhetik", "Akzeptanz",
             "Anerkennung", "Anstand", "Ausgeglichenheit", "Austausch", "Authentizität",
             "Begeisterung", "Beliebtheit", "Berühmtheit", "Bescheidenheit", "Beziehungen",
@@ -58,6 +61,8 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Ehrlichkeit", 0xffff0000u),
                 )
             }
+            var showDialog by remember { mutableStateOf(false) }
+
             val onDelete: (ActiveWord) -> Unit = { list.remove(it) }
             val onMoveUp: (ActiveWord) -> Unit = { word ->
                 val index = list.indexOf(word)
@@ -74,6 +79,16 @@ class MainActivity : ComponentActivity() {
             val onAddWord: (String) -> Unit = { word ->
                 val randomColor = Random.nextInt(0, 0xFFFFFF).toUInt() or 0xFF000000u
                 list.add(ActiveWord(word, randomColor))
+            }
+            val onEdit = { showDialog = true }
+            val onDialogDismiss = { showDialog = false }
+            val onDialogConfirm = { word: String ->
+                (allWords.words as MutableList<String>).add(word)
+                showDialog = false
+            }
+
+            if (showDialog) {
+                AddWordDialog(onDismiss = onDialogDismiss, onConfirm = onDialogConfirm)
             }
 
             WordCloud2Theme {
@@ -98,7 +113,12 @@ class MainActivity : ComponentActivity() {
                                                         onMoveDown = onMoveDown,
                                                         modifier = Modifier.weight(1f)
                                                     )
-                                                    WordListApp(wordList = allWords, onAddWord = onAddWord, modifier = Modifier.weight(1f))
+                                                    WordListApp(
+                                                        wordList = allWords,
+                                                        onAddWord = onAddWord,
+                                                        onEdit = onEdit,
+                                                        modifier = Modifier.weight(1f)
+                                                    )
                                                 }
                                             }
                                         } else {
@@ -112,7 +132,12 @@ class MainActivity : ComponentActivity() {
                                                         onMoveDown = onMoveDown,
                                                         modifier = Modifier.weight(1f)
                                                     )
-                                                    WordListApp(wordList = allWords, onAddWord = onAddWord, modifier = Modifier.weight(1f))
+                                                    WordListApp(
+                                                        wordList = allWords,
+                                                        onAddWord = onAddWord,
+                                                        onEdit = onEdit,
+                                                        modifier = Modifier.weight(1f)
+                                                    )
                                                 }
                                             }
                                         }
