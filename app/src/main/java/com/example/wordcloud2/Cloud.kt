@@ -2,16 +2,26 @@ package com.example.wordcloud2
 
 import android.content.Context
 import android.graphics.Canvas
-import androidx.compose.material3.Card
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-//import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.util.AttributeSet
 import android.util.Log
 import android.view.View
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+//import androidx.compose.material.icons.filled.Print
+import androidx.compose.material3.Card
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.withTranslation
 
@@ -81,17 +91,11 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         val centerY = height / 2f
         val scale = centerY / centerX
 
-        // Sort the words in descending order of frequency
-//        words.sortByDescending { it.frequency }
-
         // Place the most frequent word at the center of the canvas
         val mostFrequentWord = words[0]
         mostFrequentWord.x = centerX
         mostFrequentWord.y = centerY
 
-        // Set the radius for the circle
-        //val radiusX = width / 4f
-        //val radiusY = height / 4f
         val turns = 20
         val rot = Math.PI * 2 * turns * 2 / width
 
@@ -122,13 +126,11 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
             paint.color = word.color.toInt()
             Log.w("WordCloud", "word: ${word.word}, textSize: ${word.textSize}")
             if (word.rotate) {
-                //drawOpenRect(canvas,word.x - word.height/2, word.y- word.width/2, word.x + word.height/2, word.y + word.width/2, paint)
                 canvas.withTranslation(word.x, word.y) {
                     rotate(270f)
                     drawText(word.word, -word.width / 2f - word.offsX, - word.midY.toFloat(), paint)
                 }
             } else {
-                //drawOpenRect(canvas,word.x - word.width/2, word.y- word.height/2, word.x + word.width/2, word.y + word.height/2, paint)
                 canvas.drawText(word.word, word.x - word.width/2 - word.offsX, word.y - word.midY, paint)
             }
         }
@@ -177,7 +179,6 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
     private fun overlaps(words: List<Word>, index: Int, word: Word): Int {
         if (overlaps_sub(words, index, word)) {
-            //Log.v("WordCloud", "overlaps ")
             if (overlaps_sub(words, index, Word("", word.x, word.y, word.height, word.width, 0, 0, 0f, true, 0u))) {
                 return 1
             }
@@ -193,18 +194,14 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
         if (words.isEmpty()) {
             return
         }
-        // get the highest point, lowest point, rightest point, and leftest point of the current words in the word cloud
         val extremePoints = findExtremePoints(words)
 
-        // calculate the center point of the word cloud
         val centerX = (extremePoints.maxX + extremePoints.minX) / 2f
         val centerY = (extremePoints.maxY + extremePoints.minY) / 2f
 
-        // calculate how much to adjust extreme points so that the word cloud is centered
         val adjustX = width / 2f - centerX
         val adjustY = height / 2f - centerY
 
-        // adjust the position of each word
         for (word in words) {
             word.x += adjustX
             word.y += adjustY
@@ -229,11 +226,9 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
                 word.height / 2
             }
 
-            // Find the leftmost and rightmost points
             minX = minOf(minX, word.x - eff_width)
             maxX = maxOf(maxX, word.x + eff_width)
 
-            // Find the highest and lowest points
             minY = minOf(minY, word.y - eff_height)
             maxY = maxOf(maxY, word.y + eff_height)
         }
@@ -246,15 +241,27 @@ class WordCloud(context: Context, attrs: AttributeSet?) : View(context, attrs) {
 
 @Composable
 fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
-    Card(modifier = modifier) {
-        AndroidView(
-            factory = {
-                WordCloud(it, null)
-            },
-            update = {
-                it.setWords(entries)
-            }
-        )
+    Box(modifier = modifier) {
+        Card(modifier = Modifier.fillMaxSize()) {
+            AndroidView(
+                factory = {
+                    WordCloud(it, null)
+                },
+                update = {
+                    it.setWords(entries)
+                }
+            )
+        }
+        FloatingActionButton(
+            onClick = { /* TODO: Implement print action */ },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp)
+        ) {
+            Icon(painter = painterResource(id = R.drawable.printer),
+                contentDescription = "Print the cloud",
+                modifier = Modifier.size(24.dp))
+        }
     }
 }
 
