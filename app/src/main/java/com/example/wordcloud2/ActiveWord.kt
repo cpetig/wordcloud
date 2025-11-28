@@ -1,5 +1,6 @@
 package com.example.wordcloud2
 
+import android.os.Parcelable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,11 +18,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class ActiveWord(
     val text: String,
     val color: UInt,
-)
+) : Parcelable
 
 @Composable
 fun ActiveWordsApp(

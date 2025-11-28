@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,7 +29,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            val list = remember {
+            val list = rememberSaveable {
                 mutableStateListOf(
                     ActiveWord("Abenteuer", 0xff009f00u),
                     ActiveWord("Begeisterung", 0xffff00ffu),
@@ -36,7 +37,7 @@ class MainActivity : ComponentActivity() {
                     ActiveWord("Ehrlichkeit", 0xffff0000u),
                 )
             }
-            val allWordsList = remember {
+            val allWordsList = rememberSaveable {
                 mutableStateListOf(
                     "Abenteuer", "Abwechslung", "Achtsamkeit", "Ästhetik", "Akzeptanz",
                     "Anerkennung", "Anstand", "Ausgeglichenheit", "Austausch", "Authentizität",
