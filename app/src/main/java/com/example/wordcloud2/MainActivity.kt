@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
             val onDialogDismiss = { showDialog = false }
             val onDialogConfirm = { word: String ->
                 allWordsList.add(word)
+                allWordsList.sort()
                 showDialog = false
             }
 
