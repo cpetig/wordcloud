@@ -64,7 +64,6 @@ class MainActivity : ComponentActivity() {
                     "Wohlstand", "Zuverlässigkeit", "Zuversicht"
                 ))
             }
-            val allWords = WordList(allWordsList)
             var showDialog by remember { mutableStateOf(false) }
 
             val onDelete: (ActiveWord) -> Unit = { list = list - it }
@@ -132,7 +131,7 @@ class MainActivity : ComponentActivity() {
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 WordListApp(
-                                                    wordList = allWords,
+                                                    words = allWordsList,
                                                     onAddWord = onAddWord,
                                                     onEdit = onEdit,
                                                     modifier = Modifier.weight(1f)
@@ -151,7 +150,7 @@ class MainActivity : ComponentActivity() {
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 WordListApp(
-                                                    wordList = allWords,
+                                                    words = allWordsList,
                                                     onAddWord = onAddWord,
                                                     onEdit = onEdit,
                                                     modifier = Modifier.weight(1f)

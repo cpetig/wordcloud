@@ -29,20 +29,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-data class WordList(
-    val words: List<String>,
-)
-
 @Composable
 fun WordListApp(
-    wordList: WordList,
+    words: List<String>,
     onAddWord: (String) -> Unit,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier) {
         LazyColumn(Modifier.fillMaxSize()) {
-            items(wordList.words) { word ->
+            items(words) { word ->
                 WordCard(word = word, onAddWord = { onAddWord(word) })
             }
         }
@@ -54,8 +50,7 @@ fun WordListApp(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.edit),
-                contentDescription = "Edit word list",
-                modifier = Modifier.size(24.dp)
+                contentDescription = "Edit word list"
             )
         }
     }
@@ -68,19 +63,28 @@ fun WordCard(
     modifier: Modifier = Modifier
 ) {
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         colors = CardDefaults.cardColors(
             containerColor = Color.White
         )
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text = word, fontSize = 20.sp)
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = word,
+                fontSize = 20.sp,
+                modifier = Modifier.weight(1f)
+            )
             IconButton(onClick = onAddWord) {
                 Icon(
                     painter = painterResource(id = R.drawable.circleplus),
                     contentDescription = "Add to list",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }
