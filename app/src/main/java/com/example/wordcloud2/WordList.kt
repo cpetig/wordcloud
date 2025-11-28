@@ -51,7 +51,8 @@ fun WordListApp(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.edit),
-                contentDescription = "Edit word list"
+                contentDescription = "Edit word list",
+                modifier = Modifier.size(24.dp)
             )
         }
     }
@@ -70,7 +71,7 @@ fun WordCard(
                 Icon(
                     painter = painterResource(id = R.drawable.circleplus),
                     contentDescription = "Add to list",
-                    modifier = Modifier.size(20.dp)
+                    modifier = Modifier.size(24.dp)
                 )
             }
         }
