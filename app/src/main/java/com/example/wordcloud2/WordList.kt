@@ -50,7 +50,8 @@ fun WordListApp(
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.edit),
-                contentDescription = "Edit word list"
+                contentDescription = "Edit word list",
+                modifier = Modifier.size(24.dp)
             )
         }
     }
@@ -64,15 +65,14 @@ fun WordCard(
 ) {
     Card(
         modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(horizontal = 4.dp, vertical = 0.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         colors = CardDefaults.cardColors(
             containerColor = Color.White
         )
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 0.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
