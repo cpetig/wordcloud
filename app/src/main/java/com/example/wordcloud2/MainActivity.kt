@@ -83,16 +83,23 @@ class MainActivity : ComponentActivity() {
                     list = mutableList
                 }
             }
-            val onAddWord: (String) -> Unit = { word ->
-                var r = Random.nextInt(0, 255)
-                var g = Random.nextInt(0, 255)
-                var b = Random.nextInt(0, 255)
-                if (r + g + b >= 2 * 255) {
-                    r = 255 - r
-                    g = 255 - g
-                    b = 255 - b
+            val onChangeColor: (ActiveWord) -> Unit = { word ->
+                val index = list.indexOf(word)
+                if (index != -1) {
+                    val r = Random.nextInt(0, 255)
+                    val g = Random.nextInt(0, 255)
+                    val b = Random.nextInt(0, 255)
+                    val randomColor = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
+                    val newList = list.toMutableList()
+                    newList[index] = word.copy(color = randomColor)
+                    list = newList
                 }
-                val randomColor = (r shl 16) or (g shl 8) or b or 0xFF000000.toInt()
+            }
+            val onAddWord: (String) -> Unit = { word ->
+                val r = Random.nextInt(0, 255)
+                val g = Random.nextInt(0, 255)
+                val b = Random.nextInt(0, 255)
+                val randomColor = (0xFF shl 24) or (r shl 16) or (g shl 8) or b
                 list = list + ActiveWord(word, randomColor)
             }
             val onEdit = { showDialog = true }
@@ -128,6 +135,7 @@ class MainActivity : ComponentActivity() {
                                                     onDelete = onDelete,
                                                     onMoveUp = onMoveUp,
                                                     onMoveDown = onMoveDown,
+                                                    onChangeColor = onChangeColor,
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 WordListApp(
@@ -147,6 +155,7 @@ class MainActivity : ComponentActivity() {
                                                     onDelete = onDelete,
                                                     onMoveUp = onMoveUp,
                                                     onMoveDown = onMoveDown,
+                                                    onChangeColor = onChangeColor,
                                                     modifier = Modifier.weight(1f)
                                                 )
                                                 WordListApp(

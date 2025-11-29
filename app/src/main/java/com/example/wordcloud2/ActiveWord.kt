@@ -34,6 +34,7 @@ fun ActiveWordsApp(
     onDelete: (ActiveWord) -> Unit,
     onMoveUp: (ActiveWord) -> Unit,
     onMoveDown: (ActiveWord) -> Unit,
+    onChangeColor: (ActiveWord) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
@@ -42,7 +43,8 @@ fun ActiveWordsApp(
                 entry = word,
                 onDelete = { onDelete(word) },
                 onMoveUp = { onMoveUp(word) },
-                onMoveDown = { onMoveDown(word) }
+                onMoveDown = { onMoveDown(word) },
+                onChangeColor = { onChangeColor(word) }
             )
         }
     }
@@ -54,6 +56,7 @@ fun ActiveWordCard(
     onDelete: () -> Unit,
     onMoveUp: () -> Unit,
     onMoveDown: () -> Unit,
+    onChangeColor: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -83,7 +86,7 @@ fun ActiveWordCard(
                 color = Color(entry.color),
                 fontSize = 20.sp,
             )
-            IconButton(onClick = {}) {
+            IconButton(onClick = onChangeColor) {
                 Icon(
                     Icons.Filled.ColorLens,
                     contentDescription = "Random Color",
@@ -108,6 +111,7 @@ private fun WordPreview() {
         ActiveWord("Test", 0xff1166ff.toInt()),
         onDelete = {},
         onMoveUp = {},
-        onMoveDown = {}
+        onMoveDown = {},
+        onChangeColor = {}
     )
 }
