@@ -45,7 +45,7 @@ fun WordListApp(
         FloatingActionButton(
             onClick = onEdit,
             modifier = Modifier
-                .align(Alignment.BottomEnd)
+                .align(Alignment.BottomCenter)
                 .padding(16.dp)
         ) {
             Icon(

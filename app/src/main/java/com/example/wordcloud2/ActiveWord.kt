@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -81,6 +83,13 @@ fun ActiveWordCard(
                 color = Color(entry.color),
                 fontSize = 20.sp,
             )
+            IconButton(onClick = {}) {
+                Icon(
+                    Icons.Filled.ColorLens,
+                    contentDescription = "Random Color",
+                    modifier = Modifier.size(24.dp)
+                )
+            }
             IconButton(onClick = onDelete) {
                 Icon(
                     painter = painterResource(id = R.drawable.delete),

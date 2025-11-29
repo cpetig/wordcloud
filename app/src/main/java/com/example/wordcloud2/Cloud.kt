@@ -277,7 +277,7 @@ fun Cloud(entries: List<ActiveWord>, modifier: Modifier = Modifier) {
                 }
             },
             modifier = Modifier
-                .align(Alignment.BottomEnd)
+                .align(Alignment.BottomCenter)
                 .padding(16.dp)
         ) {
             Icon(
