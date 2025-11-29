@@ -31,10 +31,13 @@ class MainActivity : ComponentActivity() {
         setContent {
             var list by rememberSaveable {
                 mutableStateOf(listOf(
-                    ActiveWord("Abenteuer", 0xff009f00.toInt()),
-                    ActiveWord("Begeisterung", 0xffff00ff.toInt()),
-                    ActiveWord("Dankbarkeit", 0xff0000ff.toInt()),
-                    ActiveWord("Ehrlichkeit", 0xffff0000.toInt()),
+                    ActiveWord("St.Joseph", 0xffff0000.toInt()),
+                    ActiveWord("St.Christophorus", 0xffff8000.toInt()),
+                    ActiveWord("St.Hedwig", 0xffffff00.toInt()),
+                    ActiveWord("Hl.Ewalde", 0xff00ff00.toInt()),
+                    ActiveWord("Vielfalt", 0xff00ffff.toInt()),
+                    ActiveWord("Glaube", 0xff0000ff.toInt()),
+                    ActiveWord("Freude", 0xffff00ff.toInt()),
                 ))
             }
             var allWordsList by rememberSaveable {
@@ -51,16 +54,17 @@ class MainActivity : ComponentActivity() {
                     "Frieden", "Fülle", "Gelassenheit", "Genuss", "Genügsamkeit",
                     "Gerechtigkeit", "Geselligkeit", "Gesundheit", "Glaube", "Glaubwürdigkeit",
                     "Großzügigkeit", "Güte", "Harmonie", "Heilung", "Heiterkeit",
-                    "Herzlichkeit", "Humor", "Klarheit", "Konformität", "Kontrolle",
+                    "Herzlichkeit", "Hilfsbereitschaft", "Humor", "Klarheit", "Konformität", "Kontrolle",
                     "Kreativität", "Lebendigkeit", "Leichtigkeit", "Leidenschaft", "Lernen",
                     "Liebe", "Loyalität", "Minimalismus", "Mitgefühl", "Mut",
                     "Nachhaltigkeit", "Neugierde", "Nächstenliebe", "Offenheit", "Optimismus",
                     "Ordnung", "Persönliches Wachstum", "Pünktlichkeit", "Religion", "Respekt",
                     "Risikobereitschaft", "Romantik", "Ruhe", "Ruhm", "Schönheit",
-                    "Selbsterkenntnis", "Selbstvertrauen", "Sicherheit", "Sinn", "Sorgfalt",
+                    "Selbsterkenntnis", "Selbstliebe", "Selbstvertrauen", "Sicherheit",
+                    "Sinn", "Sorgfalt",
                     "Spaß", "Spiritualität", "Sportlichkeit", "Stille", "Teamgeist",
                     "Teilen", "Toleranz", "Unabhängigkeit", "Verantwortung", "Vertrauen",
-                    "Wahrheit", "Weisheit", "Weiterentwicklung", "Wertschätzung", "Wissen",
+                    "Vielfalt", "Wahrheit", "Weisheit", "Weiterentwicklung", "Wertschätzung", "Wissen",
                     "Wohlstand", "Zuverlässigkeit", "Zuversicht"
                 ))
             }
